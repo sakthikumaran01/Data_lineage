@@ -36,6 +36,7 @@ import {
   apiExportWord,
   apiFindNodeByLabel,
 } from "../../../api";
+import LineageSchemaGraph from "@/components/lineage-schema-graph";
 
 const lineageData = [
   {
@@ -268,30 +269,8 @@ export function ReportExporter() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Source</TableHead>
-                  <TableHead>Transformation/Job</TableHead>
-                  <TableHead>Target</TableHead>
-                  <TableHead>Technology</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {lineageData.map((row, index) => (
-                  <TableRow key={index}>
-                    <TableCell className="font-mono text-xs">
-                      {row.source}
-                    </TableCell>
-                    <TableCell>{row.transformation}</TableCell>
-                    <TableCell className="font-mono text-xs">
-                      {row.target}
-                    </TableCell>
-                    <TableCell>{row.technology}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+            {/* Replace table with lineage graph */}
+            <LineageSchemaGraph />
           </CardContent>
           <CardFooter className="flex justify-end gap-2">
             <Button

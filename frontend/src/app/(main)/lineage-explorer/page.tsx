@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { LineageGraph } from "@/components/lineage-graph";
+import LineageSchemaGraph from "@/components/lineage-schema-graph";
 import {
   Download,
   SlidersHorizontal,
@@ -329,10 +329,7 @@ export default function LineageExplorerPage() {
         </div>
       </div>
       <div className="flex-1 rounded-lg lg:border-t-0 overflow-hidden">
-        <LineageGraph
-          nodes={nodes}
-          edges={edges}
-        />
+        <LineageSchemaGraph />
         {loading && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="rounded-md bg-background/80 px-3 py-1 text-xs text-muted-foreground">
