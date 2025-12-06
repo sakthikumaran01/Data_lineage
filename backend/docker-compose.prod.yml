@@ -1,0 +1,34 @@
+services:
+  api:
+    build:
+      context: .
+    container_name: lineage-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongo
+    networks:
+      - lineage-net
+
+  mongo:
+    image: mongo:6
+    container_name: lineage-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - lineage-net
+
+networks:
+  lineage-net:
+
+volumes:
+  mongo_data:

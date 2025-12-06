@@ -1,0 +1,39 @@
+services:
+  api:
+    build:
+      context: .
+    container_name: lineage-api-dev
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "4000:4000"
+    # 🔥 Mount your source code into the container
+    volumes:
+      - ./src:/usr/src/app/src        # live code
+      - /usr/src/app/node_modules     # keep node_modules inside container
+    command: ["npm", "start"]      # use nodemon for hot reload
+    depends_on:
+      - mongo
+    networks:
+      - lineage-net
+
+  mongo:
+    image: mongo:6
+    container_name: lineage-mongo-dev
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    ports:
+      - "27018:27017"   # dev Mongo, separate port so it doesn't clash with prod
+    volumes:
+      - mongo_data_dev:/data/db
+    networks:
+      - lineage-net
+
+networks:
+  lineage-net:
+
+volumes:
+  mongo_data_dev:
